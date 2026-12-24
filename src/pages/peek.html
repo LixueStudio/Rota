@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Göz at</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+    #back { position: fixed; inset: 0; background: rgba(8, 8, 14, .55); animation: fade .18s ease; }
+    #box { position: fixed; border-radius: 14px; overflow: hidden; box-shadow: 0 24px 80px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.08); background: var(--bar, #1e1d2a); animation: pop .2s ease; }
+    header { height: 44px; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 14px; }
+    header .t { flex: 1; min-width: 0; }
+    header b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header small { display: block; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    header button { height: 30px; }
+    @keyframes fade { from { opacity: 0; } }
+    @keyframes pop { from { opacity: 0; transform: scale(.97); } }
+  </style>
+</head>
+<body>
+  <div id="back" title="Kapat"></div>
+  <div id="box">
+    <header>
+      <div class="t"><b id="title">Yükleniyor…</b><small id="url"></small></div>
+      <button class="btn primary" id="tab">Sekmede aç</button>
+      <button class="icon-btn" id="close" title="Kapat (Esc)"></button>
+    </header>
+  </div>
+  <script src="icons.js"></script>
+  <script src="peek.js"></script>
+</body>
+</html>

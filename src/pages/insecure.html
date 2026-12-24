@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Bağlantı güvenli değil</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    main { max-width: 580px; margin: 13vh auto 0; padding: 24px; }
+    .big { width: 64px; height: 64px; color: #f59e0b; margin-bottom: 18px; }
+    h1 { font-size: 26px; margin: 0 0 10px; }
+    p { color: var(--muted); margin: 0 0 10px; }
+    .url { font-weight: 600; color: var(--text); word-break: break-all; }
+    .acts { display: flex; gap: 8px; margin-top: 22px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="big" id="ic"></div>
+    <h1>Bu site güvenli bağlantı kullanmıyor</h1>
+    <p>Rota bu siteye şifreli (HTTPS) bağlantıyla ulaşamadı. Devam edersen gönderdiğin her şey (şifreler, mesajlar, kart bilgileri) aynı ağdaki başkaları tarafından görülebilir.</p>
+    <p class="url" id="url"></p>
+    <div class="acts">
+      <button class="btn primary" id="back">Geri dön (önerilen)</button>
+      <button class="btn" id="go">Yine de devam et</button>
+    </div>
+  </main>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="insecure.js"></script>
+</body>
+</html>

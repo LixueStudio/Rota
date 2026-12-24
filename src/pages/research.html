@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Araştırma masası</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 6px; padding: 8px; }
+    .tab { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; cursor: pointer; min-width: 0; }
+    .tab:hover { background: var(--hover); }
+    .tab.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+    .tab input { flex: none; }
+    .tab .t { min-width: 0; }
+    .tab .t b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tab .t small { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+    .grp { display: inline-block; font-size: 11px; padding: 1px 7px; border-radius: 99px; color: #fff; margin-right: 6px; }
+    .bar { display: flex; gap: 8px; padding: 10px 12px; align-items: center; flex-wrap: wrap; }
+    .bar input[type=text] { flex: 1; min-width: 220px; }
+    .table-wrap { overflow-x: auto; padding: 4px 12px 12px; }
+    table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13.5px; }
+    th, td { text-align: left; vertical-align: top; padding: 9px 11px; border-bottom: 1px solid var(--line); }
+    thead th { position: sticky; top: 0; background: var(--card); font-weight: 700; }
+    tbody th { font-weight: 600; color: var(--muted); white-space: nowrap; }
+    thead th a { color: var(--text); text-decoration: none; }
+    thead th a:hover { color: var(--accent); }
+    .summary { padding: 4px 16px 16px; line-height: 1.6; }
+    .wait { padding: 24px; text-align: center; color: var(--muted); }
+    .wait::after { content: '…'; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .note { color: var(--muted); font-size: 13px; margin: 0 6px 16px; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="research.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Öneriler</title>
+  <style>
+    :root { --bg: #ffffff; --text: #1d1c24; --muted: #6b6878; --sel: rgba(139, 92, 246, .14); --line: rgba(0, 0, 0, .1); }
+    body.dark { --bg: #23222c; --text: #ecebf2; --muted: #9b98aa; --sel: rgba(139, 92, 246, .28); --line: rgba(255, 255, 255, .1); }
+    html, body { margin: 0; background: transparent; overflow: hidden; user-select: none; }
+    #list {
+      margin: 0 0 8px;
+      padding: 6px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+      font: 14px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    }
+    .row { display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: 9px; cursor: default; }
+    .row.sel, .row:hover { background: var(--sel); }
+    .row .ic, .row img { width: 18px; height: 18px; flex: none; color: var(--muted); }
+    .row .t { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .row .u { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 12.5px; }
+    .row .u::before { content: "— "; }
+    .row b { font-weight: 650; }
+    #card { margin: 0 0 10px; overflow: hidden; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); font: 13px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; transform-origin: top left; }
+    #card.in { animation: card-in .32s cubic-bezier(.34, 1.45, .64, 1) both; }
+    #card.hop { animation: card-hop .22s cubic-bezier(.2, .8, .2, 1) both; }
+    #card[hidden], #list[hidden] { display: none; }
+    .shot { position: relative; height: 168px; overflow: hidden; border-bottom: 1px solid var(--line); background: rgba(127, 127, 127, .08); }
+    .shot[hidden] { display: none; }
+    #card img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; transform: scale(1.04); transition: transform 2.4s cubic-bezier(.2, .8, .2, 1); }
+    #card.in img, #card.hop img { transform: none; }
+    .shot.asleep img { filter: grayscale(.55) brightness(.92); }
+    .badge { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; color: #fff; background: rgba(20, 18, 30, .72); backdrop-filter: blur(6px); }
+    .badge[hidden] { display: none; }
+    .grp { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+    .grp[hidden] { display: none; }
+    #card img[hidden] { display: none; }
+    .card-body { padding: 9px 12px 10px; }
+    #card-title { font-weight: 600; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #card-url { color: var(--muted); font-size: 12px; margin-top: 2px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    #card-host.heavy { color: #e0559b; font-weight: 600; }
+    @keyframes card-in { from { opacity: 0; transform: translateY(-6px) scale(.94); } to { opacity: 1; transform: none; } }
+    @keyframes card-hop { from { opacity: .4; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+    @media (prefers-reduced-motion: reduce) { #card.in, #card.hop { animation: none; } #card img { transition: none; transform: none; } }
+  </style>
+</head>
+<body>
+  <div id="list"></div>
+  <div id="card" hidden><div class="shot" id="card-shot"><img id="card-img" alt=""><span class="badge" id="card-badge" hidden></span></div><div class="card-body"><div id="card-title"></div><div id="card-url"><span class="grp" id="card-grp" hidden></span><span id="card-host"></span></div></div></div>
+  <script src="icons.js"></script>
+  <script src="suggest.js"></script>
+</body>
+</html>

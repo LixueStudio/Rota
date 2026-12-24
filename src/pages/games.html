@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Mola</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body { margin: 0; padding: 14px; font-size: 13.5px; }
+    h1 { display: flex; align-items: center; gap: 8px; font-size: 15px; margin: 0 0 4px; }
+    h1 svg { width: 18px; height: 18px; color: var(--accent); }
+    .sub { color: var(--muted); font-size: 12px; margin: 0 0 14px; }
+    .game { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; padding: 12px; margin-bottom: 8px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; cursor: pointer; transition: border-color .2s, transform .2s; }
+    .game:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .game .ic { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .game b { display: block; }
+    .game small { color: var(--muted); }
+    .game .best { margin-left: auto; color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 18px 0 8px; }
+    .add { display: flex; gap: 6px; margin-top: 8px; }
+    .add input { flex: 1; min-width: 0; }
+    .link { display: flex; gap: 6px; align-items: center; }
+    .link .game { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <h1 id="title">Mola</h1>
+  <p class="sub">Kısa bir ara ver: oyunlar küçük bir pencerede açılır, internet gerekmez.</p>
+  <div id="list"></div>
+  <h2>LixGames bağlantıları</h2>
+  <div id="links"></div>
+  <div class="add"><input id="url" type="text" placeholder="Oyun adresi (https://…)"><button class="btn" id="add">Ekle</button></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="games.js"></script>
+</body>
+</html>

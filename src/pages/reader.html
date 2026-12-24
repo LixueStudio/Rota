@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Okuma modu</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    :root { --rbg: #fbf8f1; --rtext: #2b2a26; --rmuted: #7a766b; --rmark: rgba(124, 58, 237, .13); }
+    body.dark { --rbg: #1a1a1d; --rtext: #dedcd6; --rmuted: #8e8b84; --rmark: rgba(167, 139, 250, .16); }
+    body.sepia { --rbg: #f4ecd8; --rtext: #5b4636; --rmuted: #8a7660; --rmark: rgba(180, 120, 40, .16); }
+    html, body { background: var(--rbg); color: var(--rtext); transition: background-color .35s ease, color .35s ease; }
+    #progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 3; background: linear-gradient(90deg, #7c3aed, #db2777); transform-origin: left; transform: scaleX(0); }
+    .tools { position: sticky; top: 0; display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 6px; padding: 10px; background: var(--rbg); border-bottom: 1px solid rgba(128, 128, 128, .18); z-index: 2; transition: transform .3s cubic-bezier(.2, .8, .2, 1), background-color .35s ease; }
+    .tools.away { transform: translateY(-100%); }
+    .tools .btn { background: transparent; color: var(--rtext); }
+    .tools .sep { width: 1px; height: 20px; background: rgba(128, 128, 128, .25); margin: 0 4px; }
+    #left { color: var(--rmuted); font-size: 12.5px; min-width: 70px; text-align: right; font-variant-numeric: tabular-nums; }
+    #toc { position: fixed; top: 58px; left: 50%; transform: translateX(-50%); width: min(420px, 92vw); max-height: 60vh; overflow: auto; padding: 8px; border-radius: 14px; background: var(--rbg); border: 1px solid rgba(128, 128, 128, .25); box-shadow: 0 14px 40px rgba(0, 0, 0, .22); z-index: 4; animation: toc-in .22s cubic-bezier(.2, .8, .2, 1); }
+    #toc[hidden] { display: none; }
+    #toc a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--rtext); text-decoration: none; font-size: 14px; }
+    #toc a.sub { padding-left: 24px; color: var(--rmuted); }
+    #toc a:hover, #toc a.here { background: var(--rmark); }
+    @keyframes toc-in { from { opacity: 0; transform: translate(-50%, -6px); } to { opacity: 1; transform: translateX(-50%); } }
+    article { max-width: var(--w, 700px); margin: 0 auto; padding: 36px 24px 120px; font: var(--fs, 20px)/var(--lh, 1.7) Georgia, "Cambria", serif; transition: max-width .3s cubic-bezier(.2, .8, .2, 1); }
+    article.ready { animation: art-in .45s cubic-bezier(.2, .8, .2, 1) both; }
+    @keyframes art-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    article.sans { font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+    h1 { font: 700 1.7em/1.25 "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif; margin: 0 0 10px; }
+    .by { color: var(--rmuted); font: 14px "Segoe UI", system-ui, sans-serif; margin-bottom: 28px; }
+    .by a { color: var(--rmuted); }
+    #body img, #body video, #body figure { max-width: 100%; height: auto; border-radius: 8px; }
+    #body a { color: #7c3aed; }
+    #body pre { overflow: auto; padding: 12px; border-radius: 8px; background: rgba(128, 128, 128, .12); font-size: .8em; }
+    #body blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--rmuted); color: var(--rmuted); }
+    #body h2, #body h3 { scroll-margin-top: 70px; }
+    .tools [hidden] { display: none; }
+    .speaking { background: var(--rmark); border-radius: 6px; box-shadow: 0 0 0 6px var(--rmark); transition: background-color .3s; }
+    #resume { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 8px 10px 8px 16px; border-radius: 99px; background: var(--rtext); color: var(--rbg); font: 13px "Segoe UI", system-ui, sans-serif; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); animation: toc-in .3s cubic-bezier(.2, .8, .2, 1) both; z-index: 3; }
+    #resume[hidden] { display: none; }
+    #resume button { border: 0; border-radius: 99px; padding: 5px 12px; font: inherit; cursor: pointer; background: var(--rbg); color: var(--rtext); }
+    #resume button.x { background: transparent; color: var(--rbg); padding: 5px 8px; }
+    @media (prefers-reduced-motion: reduce) { article.ready, #toc, #resume { animation: none; } .tools, article { transition: none; } }
+  </style>
+</head>
+<body>
+  <div id="progress"></div>
+  <div class="tools" id="tools">
+    <button class="btn" id="smaller" title="Yazıyı küçült (-)">A−</button>
+    <button class="btn" id="bigger" title="Yazıyı büyüt (+)">A+</button>
+    <button class="btn" id="font">Yazı tipi</button>
+    <button class="btn" id="spacing" title="Satır aralığı">Satır aralığı</button>
+    <button class="btn" id="theme">Renk</button>
+    <button class="btn" id="width">Genişlik</button>
+    <span class="sep"></span>
+    <button class="btn" id="tocbtn" hidden>İçindekiler</button>
+    <button class="btn" id="speak">Sesli oku</button>
+    <button class="btn" id="rate" title="Okuma hızı" hidden>1×</button>
+    <span id="left"></span>
+  </div>
+  <nav id="toc" hidden></nav>
+  <article id="art">
+    <h1 id="title"></h1>
+    <div class="by" id="by"></div>
+    <div id="body"></div>
+  </article>
+  <div id="resume" hidden><span>Kaldığın yerden devam et?</span><button id="resume-go">Devam et</button><button class="x" id="resume-x" title="Kapat">✕</button></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="reader.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kurtarılan yazılar</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .item { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+    .item:last-child { border-bottom: 0; }
+    .top { display: flex; align-items: center; gap: 10px; }
+    .top .grow { min-width: 0; flex: 1; }
+    .top a { color: var(--text); text-decoration: none; font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top small { color: var(--muted); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .text { margin: 8px 0 0 26px; padding: 8px 10px; border-radius: 8px; background: var(--hover); white-space: pre-wrap; word-break: break-word; max-height: 7.5em; overflow: hidden; font-size: 13px; line-height: 1.45; }
+    .item.open .text { max-height: none; }
+    .text.more { cursor: pointer; -webkit-mask-image: linear-gradient(#000 70%, transparent); }
+    .item.open .text.more { -webkit-mask-image: none; }
+    .empty { color: var(--muted); padding: 24px; text-align: center; line-height: 1.5; }
+    .search { width: 100%; box-sizing: border-box; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="drafts.js"></script>
+</body>
+</html>

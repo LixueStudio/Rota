@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Gemini</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { margin: 0; padding: 12px 12px 0; box-sizing: border-box; color: #fff; background: linear-gradient(100deg, #1b2a6b, #4a3aa8 35%, #8a3f9e 65%, #1b4a8f); background-size: 260% 100%; animation: flow 14s ease-in-out infinite alternate; }
+    @keyframes flow { to { background-position: 100% 0; } }
+    header { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+    header b { font-size: 16px; letter-spacing: .2px; }
+    header .grow { flex: 1; }
+    .spark { width: 24px; height: 24px; animation: spin 9s ease-in-out infinite; filter: drop-shadow(0 0 7px rgba(160, 200, 255, .75)); }
+    @keyframes spin { 0%, 70% { transform: rotate(0) scale(1); } 85% { transform: rotate(180deg) scale(1.18); } 100% { transform: rotate(360deg) scale(1); } }
+    .acts { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 12px; }
+    button { flex: none; border: 1px solid rgba(255, 255, 255, .22); border-radius: 16px; padding: 6px 12px; background: rgba(255, 255, 255, .13); color: #fff; font: 600 12.5px "Segoe UI", system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .15s; }
+    button:hover { background: rgba(255, 255, 255, .27); transform: translateY(-1px); }
+    button:disabled { opacity: .55; cursor: default; transform: none; }
+    button:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+    @media (prefers-reduced-motion: reduce) { body, .spark { animation: none; } }
+  </style>
+</head>
+<body>
+  <header><span id="spark"></span><b>Gemini</b><span class="grow"></span><button id="new">Yeni sohbet</button></header>
+  <div class="acts" id="acts"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="geminibar.js"></script>
+</body>
+</html>

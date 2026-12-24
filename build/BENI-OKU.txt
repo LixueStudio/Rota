@@ -1,0 +1,24 @@
+﻿ROTA TARAYICI (BETA)
+
+ZIP ile aldıysan:
+1. ZIP dosyasına sağ tıkla, "Tümünü ayıkla" de. ZIP'in içinden doğrudan çalıştırma.
+2. Çıkan klasördeki Rota.exe dosyasını aç.
+3. Windows "bilgisayarınızı korudu" derse: "Ek bilgi" > "Yine de çalıştır".
+   Bu uyarı, Rota'nın ücretli bir geliştirici imzası olmadığı için çıkar.
+
+Yer imlerin, şifrelerin ve ayarların Rota.exe'nin yanındaki RotaData klasöründe durur.
+Rota klasörünü başkasına gönderirken RotaData klasörünü SAKIN gönderme.
+
+ZIP sürümü kendini güncellemez; yeni sürüm çıkınca yeni ZIP'i indirip
+dosyaları aynı klasörün üzerine ayıkla (RotaData yerinde kalır).
+
+Yapay zekâ: kenar çubuğundaki yıldıza bas, Google Gemini açılır; kurulum istemez.
+İnternetsiz çalışan yerel yapay zekâ için: Ayarlar > Yapay zekâ (2,1 GB, bir kez).
+
+VPN düğmesi, bilgisayarda Cloudflare WARP kuruluysa çalışır.
+
+BU BİR BETA SÜRÜMDÜR. Hata görürsen ekran görüntüsüyle birlikte yaz:
+https://lixuestudio.netlify.app/destek.html
+
+Lisans: GPL-3.0-or-later (tam metin: LICENSE.txt)
+Kaynak kodu: https://github.com/LixueStudio/Rota

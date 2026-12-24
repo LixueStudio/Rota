@@ -1,0 +1,20 @@
+[
+  { "id": "lixue-gece-mavisi", "name": "Gece Mavisi", "author": "Lixue", "accent": "#3b82f6", "accent2": "#22d3ee",
+    "dark": { "bg": "#0b1120", "bar": "#111a2e", "tabActive": "#1a2540", "field": "#0e1628" },
+    "light": { "bg": "#e8eef8", "bar": "#f6f9fe", "tabActive": "#ffffff", "field": "#eaf0f9" } },
+  { "id": "lixue-kahve", "name": "Kahve", "author": "Lixue", "accent": "#b7791f", "accent2": "#e0a96d",
+    "dark": { "bg": "#17120d", "bar": "#211a13", "tabActive": "#2d241b", "field": "#1a140e" },
+    "light": { "bg": "#f3ece3", "bar": "#fbf7f2", "tabActive": "#ffffff", "field": "#f4eee6" } },
+  { "id": "lixue-nane", "name": "Nane", "author": "Lixue", "accent": "#10b981", "accent2": "#a3e635",
+    "dark": { "bg": "#0c1512", "bar": "#13201b", "tabActive": "#1b2c25", "field": "#0f1915" },
+    "light": { "bg": "#e7f3ee", "bar": "#f6fbf9", "tabActive": "#ffffff", "field": "#eaf4f0" } },
+  { "id": "lixue-lavanta", "name": "Lavanta", "author": "Lixue", "accent": "#a78bfa", "accent2": "#f0abfc",
+    "dark": { "bg": "#14121d", "bar": "#1d1a29", "tabActive": "#282339", "field": "#17141f" },
+    "light": { "bg": "#efebf8", "bar": "#faf8fe", "tabActive": "#ffffff", "field": "#f1edf9" } },
+  { "id": "lixue-kor", "name": "Kor", "author": "Lixue", "accent": "#ef4444", "accent2": "#f59e0b",
+    "dark": { "bg": "#170d0d", "bar": "#221414", "tabActive": "#2f1b1b", "field": "#1a0f0f" },
+    "light": { "bg": "#f6e9e8", "bar": "#fdf7f6", "tabActive": "#ffffff", "field": "#f7ecea" } },
+  { "id": "lixue-gece-yarisi", "name": "Gece Yarısı (OLED)", "author": "Lixue", "accent": "#e4e4e7", "accent2": "#8b5cf6",
+    "dark": { "bg": "#000000", "bar": "#0a0a0a", "tabActive": "#161616", "field": "#050505" },
+    "light": { "bg": "#ececec", "bar": "#fafafa", "tabActive": "#ffffff", "field": "#efefef" } }
+]

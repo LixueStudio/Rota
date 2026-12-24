@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Site kullanım süreleri</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .sum { display: flex; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tile { flex: 1; min-width: 160px; padding: 14px 16px; }
+    .tile .n { font-size: 26px; font-weight: 700; margin-top: 4px; }
+    .tile .l { color: var(--muted); font-size: 12.5px; }
+    .week { display: flex; align-items: flex-end; gap: 10px; height: 150px; padding: 16px 16px 8px; }
+    .day { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; justify-content: flex-end; }
+    .day .slot { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
+    .day .bar { width: 100%; max-width: 44px; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); min-height: 2px; transform-origin: bottom; animation: grow .5s cubic-bezier(.2, .8, .2, 1) both; }
+    .day.today .bar { box-shadow: 0 0 0 2px var(--accent) inset; }
+    .day small { color: var(--muted); font-size: 11.5px; white-space: nowrap; }
+    .day b { font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+    @keyframes grow { from { transform: scaleY(0); } }
+    .tabs2 { display: flex; gap: 6px; margin: 18px 0 10px; }
+    .row { display: grid; grid-template-columns: 20px minmax(120px, 220px) 1fr 70px 96px; align-items: center; gap: 10px; padding: 8px 14px; }
+    .row select { font: inherit; font-size: 12px; padding: 3px 4px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg-2, transparent); color: var(--muted); }
+    .row select.on { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+    .row .fill.over { background: linear-gradient(90deg, #f97316, #e0559b); }
+    .hint2 { color: var(--muted); font-size: 12.5px; margin: 10px 4px 0; }
+    .row .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    .row .track { height: 10px; border-radius: 5px; background: var(--hover); overflow: hidden; }
+    .row .fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transform-origin: left; animation: grow-x .5s cubic-bezier(.2, .8, .2, 1) both; }
+    .row .t { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+    @keyframes grow-x { from { transform: scaleX(0); } }
+    .empty { color: var(--muted); padding: 24px; text-align: center; line-height: 1.5; }
+    @media (prefers-reduced-motion: reduce) { .day .bar, .row .fill { animation: none; } }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="usage.js"></script>
+</body>
+</html>

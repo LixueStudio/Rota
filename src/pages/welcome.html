@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Rota'ya hoş geldin</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    body { overflow-y: auto; }
+    .stage { padding-bottom: 40px !important; }
+    .stage { max-width: 640px; margin: 9vh auto 0; padding: 0 24px; }
+    .dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 26px; }
+    .dots i { width: 8px; height: 8px; border-radius: 99px; background: var(--line); transition: width .25s, background .25s; }
+    .dots i.on { width: 26px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .step { display: none; animation: rise .35s ease; }
+    .step.on { display: block; }
+    @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    h1 { font-size: 30px; margin: 0 0 8px; text-align: center; }
+    .lead { color: var(--muted); text-align: center; margin: 0 0 26px; }
+    .logo-big { display: block; width: 84px; height: 84px; margin: 0 auto 18px; }
+    .logo-big svg { width: 100%; height: 100%; }
+    .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+    .choice { padding: 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--card); color: var(--text); cursor: pointer; text-align: left; font: inherit; transition: border-color .2s, transform .2s; }
+    .choice:hover { transform: translateY(-1px); }
+    .choice.on { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+    .choice b { display: block; margin-bottom: 3px; }
+    .choice small { color: var(--muted); }
+    .swatches { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
+    .sw { width: 38px; height: 38px; border-radius: 99px; border: 3px solid transparent; cursor: pointer; }
+    .sw.on { border-color: var(--text); }
+    .list { display: flex; flex-direction: column; gap: 8px; }
+    .item { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 12px; background: var(--card); border: 1px solid var(--line); }
+    .item .grow { flex: 1; }
+    .item small { color: var(--muted); display: block; }
+    .nav { display: flex; justify-content: space-between; margin-top: 28px; }
+    .skip { background: none; border: 0; color: var(--muted); cursor: pointer; font: inherit; }
+    select { padding: 10px 12px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <div class="stage">
+    <div class="dots" id="dots"></div>
+
+    <section class="step" data-step="hello">
+      <span class="logo-big" id="logo"></span>
+      <h1>Rota'ya hoş geldin</h1>
+      <p class="lead">Hızlı, reklamsız ve gizliliğine saygılı bir tarayıcı. Birkaç adımda sana göre ayarlayalım.</p>
+      <div class="item">
+        <div class="grow"><b>Dil</b><small>Menüler ve sayfalar bu dilde gösterilir</small></div>
+        <select id="lang">
+          <option value="tr">Türkçe</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="step" data-step="look">
+      <h1>Görünüm</h1>
+      <p class="lead">Açık mı koyu mu? Renk temasını da seç. Sonradan Ayarlar → Temalar'dan değiştirebilirsin.</p>
+      <div class="choices" id="modes"></div>
+      <div class="swatches" id="skins"></div>
+    </section>
+
+    <section class="step" data-step="import">
+      <h1>Eski tarayıcından taşın</h1>
+      <p class="lead">Yer imlerini ve geçmişini tek tıkla getir. Bu bilgisayarda bulunanlar:</p>
+      <div class="list" id="sources"></div>
+    </section>
+
+    <section class="step" data-step="shield">
+      <h1>Koruma düzeyi</h1>
+      <p class="lead">Reklam ve izleyici engelleme her zaman açık. Ne kadar sıkı olsun?</p>
+      <div class="choices" id="levels"></div>
+    </section>
+
+    <section class="step" data-step="done">
+      <h1>Hazırsın!</h1>
+      <p class="lead">İpucu: <b>F2</b> ile her şeyi arayabileceğin komut paletini, <b>F1</b> ile kısayolları açarsın.</p>
+      <div class="list">
+        <div class="item">
+          <div class="grow"><b>Rota'yı varsayılan tarayıcı yap</b><small>Bağlantılar Rota'da açılsın</small></div>
+          <button class="btn" id="default">Ayarla</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="nav">
+      <button class="skip" id="skip">Atla</button>
+      <div>
+        <button class="btn" id="back">Geri</button>
+        <button class="btn primary" id="next">İleri</button>
+      </div>
+    </div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

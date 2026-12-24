@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Sekmeler</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+    #wrap { height: 100%; box-sizing: border-box; padding: 16px; border-radius: 18px; background: color-mix(in srgb, var(--bar, #1e1d2a) 94%, transparent); box-shadow: 0 20px 70px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.08); display: flex; gap: 12px; overflow-x: auto; align-items: stretch; animation: pop .15s ease; }
+    .card { flex: 0 0 200px; display: flex; flex-direction: column; border-radius: 12px; padding: 8px; cursor: pointer; border: 2px solid transparent; transition: border-color .12s, background-color .12s; }
+    .card.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, transparent); }
+    .thumb { flex: 1; border-radius: 8px; background: #0b0b10 center / cover no-repeat; display: grid; place-items: center; min-height: 0; }
+    .thumb img.fav { width: 32px; height: 32px; }
+    .name { display: flex; gap: 6px; align-items: center; margin-top: 8px; font-size: 12.5px; }
+    .name span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name img { width: 16px; height: 16px; flex: none; }
+    @keyframes pop { from { opacity: 0; transform: scale(.98); } }
+  </style>
+</head>
+<body>
+  <div id="wrap"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="switcher.js"></script>
+</body>
+</html>

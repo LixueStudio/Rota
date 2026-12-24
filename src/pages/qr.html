@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Telefona gönder</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    main { max-width: 520px; margin: 8vh auto 0; padding: 24px; text-align: center; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
+    p { color: var(--muted); margin: 0 0 20px; }
+    .code { display: inline-block; padding: 18px; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+    .code img { display: block; width: 300px; height: 300px; image-rendering: pixelated; }
+    .url { margin-top: 18px; word-break: break-all; font-size: 13px; color: var(--muted); }
+    .acts { margin-top: 18px; display: flex; gap: 8px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Telefona gönder</h1>
+    <p>Telefonunun kamerasıyla bu kodu okut, sayfa telefonda açılsın.</p>
+    <div class="code"><img id="img" alt="QR kod"></div>
+    <div class="url" id="url"></div>
+    <div class="acts"><button class="btn" id="copy">Adresi kopyala</button></div>
+  </main>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="qr.js"></script>
+</body>
+</html>

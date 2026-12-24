@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Kayıt</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    body { padding: 14px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+    .t { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .clock { font: 300 34px/1 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 10px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; background: #64748b; }
+    .dot.rec { background: #ef4444; animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+    .row { display: flex; gap: 6px; }
+    .row .btn { flex: 1; }
+    select { width: 100%; }
+  </style>
+</head>
+<body>
+  <div class="t" id="title">Sekme</div>
+  <div class="clock"><span class="dot" id="dot"></span><span id="time">00:00</span></div>
+  <select id="mode">
+    <option value="av">Görüntü + ses (video)</option>
+    <option value="a">Yalnız ses</option>
+  </select>
+  <div class="row">
+    <button class="btn primary" id="start">● Kaydı başlat</button>
+    <button class="btn" id="stop" disabled>■ Durdur ve kaydet</button>
+  </div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

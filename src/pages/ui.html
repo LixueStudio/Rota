@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Rota</title>
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <div id="top">
+    <div id="tabbar">
+      <button id="logo" class="logo-btn" title="Rota menüsü"></button>
+      <div id="tabs" role="tablist"></div>
+      <button id="tabmore" class="small" hidden title="Bütün sekmeler"></button>
+      <button id="newtab" class="icon-btn small" title="Yeni sekme (Ctrl+T)"></button>
+      <div class="drag-fill"></div>
+      <div id="private-badge" hidden></div>
+    </div>
+    <div id="toolbar">
+      <button id="back" class="icon-btn" title="Geri (Alt+Sol ok)"></button>
+      <button id="forward" class="icon-btn" title="İleri (Alt+Sağ ok)"></button>
+      <button id="reload" class="icon-btn" title="Yeniden yükle (F5)"></button>
+      <button id="home" class="icon-btn" title="Ana sayfa (Alt+Home)"></button>
+      <div id="omnibox">
+        <span id="siteicon"></span>
+        <input id="url" type="text" spellcheck="false" autocomplete="off" placeholder="Ara veya adres yaz">
+        <button id="zoom" class="chip" hidden title="Yakınlaştırmayı sıfırla"></button>
+        <button id="reader" class="icon-btn tiny" title="Okuma modu (F9)"></button>
+        <button id="star" class="icon-btn tiny" title="Yer imlerine ekle (Ctrl+D)"></button>
+      </div>
+      <button id="media" class="icon-btn media-btn" title="Şu an çalan" hidden></button>
+      <button id="vpn" class="vpn-btn" title="VPN (Cloudflare WARP)"><span class="dot"></span>VPN</button>
+      <browser-action-list id="extbar" alignment="bottom right"></browser-action-list>
+      <button id="shield" class="icon-btn shield" title="Reklam ve izleyici koruması"><span id="shieldcount"></span></button>
+      <button id="night" class="icon-btn" title="Gece modu: siteleri karart"></button>
+      <button id="downloads" class="icon-btn" title="İndirilenler (Ctrl+J)"><span id="dlring"></span></button>
+      <button id="menu" class="icon-btn" title="Menü"></button>
+      <div id="toast" role="status"><span class="msg"></span><button class="act" hidden></button></div>
+      <div id="loadbar"></div>
+    </div>
+    <div id="bookmarks"></div>
+    <div id="findbar" hidden>
+      <input id="findinput" type="text" spellcheck="false" placeholder="Sayfada bul">
+      <span id="findcount"></span>
+      <button id="findsem" class="icon-btn tiny" title="Anlamca ara: kelime birebir geçmese de yakın paragrafları bulur (Ctrl+Enter)"></button>
+      <button id="findprev" class="icon-btn tiny" title="Önceki (Shift+Enter)"></button>
+      <button id="findnext" class="icon-btn tiny" title="Sonraki (Enter)"></button>
+      <button id="findclose" class="icon-btn tiny" title="Kapat (Esc)"></button>
+    </div>
+  </div>
+  <nav id="sidebar">
+    <div id="spaces"></div>
+    <div id="panels"></div>
+    <div class="sb-bottom">
+      <button id="sb-add" class="icon-btn" title="Panel ekle"></button>
+      <button id="sb-reading" class="icon-btn" title="Okuma listesi"></button>
+      <button id="sb-history" class="icon-btn" title="Geçmiş"></button>
+      <button id="sb-bookmarks" class="icon-btn" title="Yer imleri"></button>
+      <button id="sb-settings" class="icon-btn" title="Ayarlar"></button>
+    </div>
+  </nav>
+  <aside id="vtabs" hidden>
+    <div id="vtabs-list" role="tablist"></div>
+    <button id="vnewtab" class="vnew">Yeni sekme</button>
+  </aside>
+  <script src="icons.js"></script>
+  <script src="ui.js"></script>
+</body>
+</html>

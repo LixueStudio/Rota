@@ -1,0 +1,75 @@
+{
+  "name": "rota-browser",
+  "productName": "Rota",
+  "version": "2.7.2",
+  "description": "Rota Tarayıcı",
+  "main": "src/main/main.js",
+  "author": "Lixue",
+  "license": "GPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis zip --publish never"
+  },
+  "build": {
+    "appId": "com.rota.browser",
+    "icon": "assets/icon.ico",
+    "productName": "Rota",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "!src/main/devcheck.js",
+      "assets/**/*",
+      "package.json",
+      "LICENSE"
+    ],
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "extraFiles": [
+      { "from": "build/BENI-OKU.txt", "to": "BENI-OKU.txt" },
+      { "from": "LICENSE", "to": "LICENSE.txt" }
+    ],
+    "win": {
+      "target": ["nsis", "zip"],
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Rota",
+      "include": "build/installer.nsh"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "LixueStudio",
+        "repo": "Rota",
+        "releaseType": "release"
+      }
+    ],
+    "copyright": "Copyright © 2026 Lixue"
+  },
+  "dependencies": {
+    "@ghostery/adblocker": "^2.20.1",
+    "@mozilla/readability": "^0.6.0",
+    "tldts-experimental": "^7.4.19",
+    "electron-chrome-extensions": "^4.9.0",
+    "electron-updater": "^6.8.11",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "overrides": {
+    "semver": "^7.8.6"
+  },
+  "repository": "https://github.com/LixueStudio/Rota"
+}

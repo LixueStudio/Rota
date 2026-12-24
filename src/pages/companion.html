@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13121c">
+  <meta name="robots" content="noindex">
+  <title>Rota Eşlikçi</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background: #13121c; color: #f4f4f5; }
+    header { padding: 18px 16px 10px; }
+    h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 10px; }
+    h1 i { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #8b5cf6, #ec4899); display: grid; place-items: center; font-style: normal; font-weight: 800; }
+    .sub { color: #a1a1aa; font-size: 13px; margin-top: 4px; }
+    form { display: flex; gap: 8px; padding: 8px 16px 14px; }
+    input { flex: 1; min-width: 0; padding: 12px; border-radius: 12px; border: 1px solid #34324a; background: #1e1d2a; color: inherit; font: inherit; }
+    button { padding: 12px 14px; border-radius: 12px; border: 0; background: linear-gradient(135deg, #8b5cf6, #ec4899); color: #fff; font: inherit; font-weight: 600; }
+    h2 { margin: 8px 16px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: #a1a1aa; }
+    ul { list-style: none; margin: 0; padding: 0 10px 24px; }
+    li a { display: block; padding: 11px 10px; border-radius: 12px; color: inherit; text-decoration: none; }
+    li a:active { background: #1e1d2a; }
+    li b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+    li small { display: block; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: #2a283b; padding: 10px 16px; border-radius: 99px; opacity: 0; transition: opacity .2s; }
+    .toast.on { opacity: 1; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1><i>R</i>Rota Eşlikçi</h1>
+    <div class="sub" id="pc">Bilgisayara bağlanıyor…</div>
+  </header>
+  <form id="f">
+    <input id="u" type="url" inputmode="url" placeholder="Bilgisayarda açılacak bağlantı" autocomplete="off">
+    <button>Gönder</button>
+  </form>
+  <h2>Bilgisayardaki açık sekmeler</h2>
+  <ul id="tabs"></ul>
+  <div class="toast" id="t"></div>
+  <script>
+    const base = location.pathname.replace(/\/?$/, '/');
+    const toast = (s) => {
+      const t = document.getElementById('t');
+      t.textContent = s;
+      t.classList.add('on');
+      setTimeout(() => t.classList.remove('on'), 2000);
+    };
+    async function load() {
+      try {
+        const r = await fetch(base + 'api/tabs', { cache: 'no-store' });
+        const j = await r.json();
+        document.getElementById('pc').textContent = j.name + ' · ' + j.tabs.length + ' sekme';
+        const ul = document.getElementById('tabs');
+        ul.textContent = '';
+        for (const t of j.tabs) {
+          const li = document.createElement('li');
+          const a = document.createElement('a');
+          a.href = t.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          const b = document.createElement('b');
+          b.textContent = t.title || t.url;
+          const s = document.createElement('small');
+          s.textContent = t.url;
+          a.append(b, s);
+          li.append(a);
+          ul.append(li);
+        }
+      } catch {
+        document.getElementById('pc').textContent = 'Bilgisayara ulaşılamadı — aynı Wi-Fi ağında mısın?';
+      }
+    }
+    document.getElementById('f').onsubmit = async (e) => {
+      e.preventDefault();
+      const url = document.getElementById('u').value.trim();
+      if (!url) return;
+      const r = await fetch(base + 'api/open', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ url }) }).catch(() => null);
+      if (r && r.ok) {
+        document.getElementById('u').value = '';
+        toast('Bilgisayarda açıldı');
+        setTimeout(load, 1200);
+      } else toast('Gönderilemedi');
+    };
+    load();
+    setInterval(load, 15000);
+  </script>
+</body>
+</html>

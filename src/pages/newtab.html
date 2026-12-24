@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Yeni sekme</title>
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <video id="wallvideo" muted loop playsinline hidden aria-hidden="true"></video>
+  <a id="weather" href="rota://settings/#newtab" hidden></a>
+  <main>
+    <section class="w" data-w="clock"><div id="clock"></div><div id="greet"></div></section>
+    <section class="w" data-w="search">
+      <form id="search">
+        <span class="s-ic"></span>
+        <input id="q" type="text" autocomplete="off" spellcheck="false" autofocus>
+      </form>
+    </section>
+    <section class="w" data-w="dial"><div id="dial"></div></section>
+    <section class="w" data-w="top"><div id="top" hidden><div class="top-title">Sık ziyaret ettiklerin</div><div id="top-list"></div></div></section>
+    <section class="w card-w" data-w="todo">
+      <div class="w-title">Yapılacaklar</div>
+      <ul id="todo-list"></ul>
+      <form id="todo-form"><input id="todo-in" type="text" placeholder="Yeni iş ekle…" autocomplete="off"></form>
+    </section>
+    <section class="w card-w" data-w="currency">
+      <div class="w-title">Döviz kurları</div>
+      <div id="fx">Yükleniyor…</div>
+    </section>
+    <div id="stats"></div>
+  </main>
+  <div id="edit-bar">
+    <div id="hidden-ws"></div>
+    <button id="edit-btn" class="edit-btn" title="Yeni sekmeyi düzenle">✎ Düzenle</button>
+  </div>
+  <dialog id="add">
+    <form method="dialog" id="addform">
+      <h3>Hızlı erişime ekle</h3>
+      <input id="addtitle" type="text" placeholder="Ad (örn. YouTube)">
+      <input id="addurl" type="text" placeholder="Adres (örn. youtube.com)" required>
+      <div class="actions">
+        <button class="btn" value="cancel" type="button" id="addcancel">Vazgeç</button>
+        <button class="btn primary" value="ok">Ekle</button>
+      </div>
+    </form>
+  </dialog>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="newtab.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Bugünlük süre bitti</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    main { max-width: 520px; margin: 14vh auto 0; padding: 24px; text-align: center; }
+    .big { font-size: 64px; margin-bottom: 12px; }
+    h1 { font-size: 26px; margin: 0 0 10px; }
+    p { color: var(--muted); }
+    .parent { margin-top: 28px; display: flex; gap: 8px; justify-content: center; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="big">🌙</div>
+    <h1>Bugünlük internet süren bitti</h1>
+    <p>Yarın yeniden görüşmek üzere! Biraz dinlen, oyna ya da kitap oku.</p>
+    <div class="parent">
+      <input id="pin" type="password" inputmode="numeric" placeholder="Ebeveyn PIN">
+      <button class="btn" id="more">30 dakika ekle</button>
+    </div>
+  </main>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="childlimit.js"></script>
+</body>
+</html>

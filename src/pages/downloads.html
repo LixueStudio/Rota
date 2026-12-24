@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>İndirilenler</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .dl { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; }
+    .dl + .dl { border-top: 1px solid var(--line); }
+    .dl .fileic { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--field); color: var(--accent); flex: none; }
+    .dl .name { font-weight: 600; }
+    .dl .name.gone { text-decoration: line-through; color: var(--muted); }
+    .dl .meta { color: var(--muted); font-size: 12.5px; }
+    .bar { height: 5px; border-radius: 3px; background: var(--field); overflow: hidden; margin: 6px 0 2px; }
+    .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+    .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="downloads.js"></script>
+</body>
+</html>

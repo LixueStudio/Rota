@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Komut paleti</title>
+  <style>
+    :root { --bg: #ffffff; --text: #1d1c24; --muted: #6b6878; --sel: rgba(139, 92, 246, .14); --line: rgba(0, 0, 0, .1); --field: #f1f0f6; }
+    body.dark { --bg: #23222c; --text: #ecebf2; --muted: #9b98aa; --sel: rgba(139, 92, 246, .3); --line: rgba(255, 255, 255, .1); --field: #1a1921; }
+    html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+    body { font: 14px "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; color: var(--text); }
+    .box { margin: 0 8px; max-height: calc(100% - 16px); display: flex; flex-direction: column; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 48px rgba(0, 0, 0, .35); overflow: hidden; }
+    @keyframes pal-in { from { transform: translateY(-8px) scale(.97); opacity: 0; } to { transform: none; opacity: 1; } }
+    body.enter > * { animation: pal-in .28s cubic-bezier(.34, 1.4, .64, 1) both; }
+    @media (prefers-reduced-motion: reduce) { body.enter > * { animation: none; } }
+    .top { display: flex; align-items: center; gap: 10px; padding: 0 16px; border-bottom: 1px solid var(--line); }
+    .top .ic { color: var(--muted); }
+    input { flex: 1; height: 52px; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; user-select: text; }
+    .hint { color: var(--muted); font-size: 12px; white-space: nowrap; }
+    #list { overflow-y: auto; padding: 6px; scrollbar-width: thin; }
+    .group { padding: 8px 12px 4px; color: var(--muted); font-size: 11.5px; font-weight: 650; text-transform: uppercase; letter-spacing: .4px; }
+    .row { display: flex; align-items: center; gap: 12px; height: 38px; padding: 0 12px; border-radius: 9px; cursor: default; }
+    .row.sel { background: var(--sel); }
+    .row .ic, .row img { width: 17px; height: 17px; flex: none; color: var(--muted); }
+    .row .ws { width: 18px; text-align: center; font-family: "Segoe UI Emoji", sans-serif; }
+    .row .t { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+    .row .u { flex: 1 1 0; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); font-size: 12.5px; }
+    .row .k { margin-left: auto; color: var(--muted); font-size: 12px; padding: 2px 7px; border-radius: 6px; background: var(--field); flex: none; }
+    .row .badge { color: var(--muted); font-size: 12px; flex: none; }
+    .empty { padding: 26px; text-align: center; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <div class="top"><span id="sic"></span><input id="q" type="text" spellcheck="false" autocomplete="off" placeholder="Sekme, yer imi, geçmiş veya komut ara"><span class="hint">Esc ile kapat</span></div>
+    <div id="list"></div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="palette.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Mola</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { height: 100%; margin: 0; overflow: hidden; user-select: none; }
+    body { display: flex; flex-direction: column; background: #0c0b12; color: #f4f4f5; }
+    .hud { display: flex; justify-content: space-between; padding: 10px 14px; font-weight: 600; font-size: 14px; }
+    .hud span:last-child { color: #a1a1aa; font-weight: 500; }
+    #stage { flex: 1; position: relative; display: grid; place-items: center; }
+    canvas { display: block; width: 100%; height: 100%; }
+    .msg { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; padding: 20px; font-size: 18px; line-height: 1.5; cursor: pointer; }
+    .msg small { display: block; color: #a1a1aa; font-size: 13px; margin-top: 6px; }
+    .pads { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: min(78vw, 340px); aspect-ratio: 1; }
+    .pad { border-radius: 22px; opacity: .35; cursor: pointer; transition: opacity .12s, transform .12s; }
+    .pad.on { opacity: 1; transform: scale(1.04); box-shadow: 0 0 34px currentColor; }
+    .reflex { position: absolute; inset: 0; display: grid; place-items: center; font-size: 20px; text-align: center; cursor: pointer; transition: background-color .15s; }
+  </style>
+</head>
+<body>
+  <div class="hud"><span id="score">0</span><span id="best"></span></div>
+  <div id="stage"></div>
+  <script src="common.js"></script>
+  <script src="gameplay.js"></script>
+</body>
+</html>

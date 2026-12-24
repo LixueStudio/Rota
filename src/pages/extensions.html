@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Eklentiler</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .ext { display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 12px; }
+    .ext + .ext { border-top: 1px solid var(--line); }
+    .ext .ico { width: 40px; height: 40px; flex: none; border-radius: 10px; display: grid; place-items: center; background: var(--field); overflow: hidden; }
+    .ext .ico img { width: 32px; height: 32px; }
+    .ext .name { font-weight: 600; }
+    .ext .desc { color: var(--muted); font-size: 13px; }
+    .ext .ver { color: var(--muted); font-size: 12px; }
+    .acts { display: flex; gap: 6px; flex: none; }
+    .ext.off .ico, .ext.off .name, .ext.off .desc { opacity: .5; }
+    .grow { flex: 1; }
+    .note { color: var(--muted); font-size: 13px; margin: 0 6px 16px; }
+    .picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; padding: 6px 8px 10px; }
+    .pick { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; color: var(--text); text-decoration: none; }
+    .pick:hover { background: var(--hover); }
+    .pick small { display: block; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="extensions.js"></script>
+</body>
+</html>

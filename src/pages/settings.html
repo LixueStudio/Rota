@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Ayarlar</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .layout { display: grid; grid-template-columns: 210px 1fr; gap: 28px; max-width: 1080px; margin: 0 auto; padding: 32px 24px 80px; }
+    nav { position: sticky; top: 24px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+    nav a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-weight: 550; }
+    nav a:hover { background: var(--hover); }
+    nav a.active { background: var(--hover); color: var(--accent); }
+    section { scroll-margin-top: 20px; }
+    #find { margin-bottom: 10px; width: 100%; box-sizing: border-box; }
+    nav .ni { width: 28px; height: 28px; border-radius: 9px; display: grid; place-items: center; background: var(--field); color: var(--muted); transition: background .2s, color .2s; }
+    nav a.active .ni { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .gh { margin: 2px 4px 18px; }
+    .gh h1 { margin: 0; font-size: 26px; }
+    .gh p { margin: 4px 0 0; color: var(--muted); }
+    .finding .gh { margin: 18px 4px 8px; }
+    .finding .gh h1 { font-size: 16px; }
+    .finding .gh p { display: none; }
+    .miss { display: none !important; }
+    details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; }
+    details > summary::-webkit-details-marker { display: none; }
+    details > summary::after { content: ""; width: 7px; height: 7px; margin-left: auto; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .2s; }
+    details[open] > summary::after { transform: rotate(225deg); }
+    summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 10px; }
+    .more { border-top: 1px solid var(--line); }
+    .more > summary { padding: 12px 18px 12px 14px; color: var(--muted); font-weight: 600; }
+    .more > summary:hover { color: var(--text); }
+    .fold > summary { padding: 12px 18px 12px 14px; font-size: 13px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+    .panel-row img { width: 20px; height: 20px; }
+    .addpanel { display: flex; gap: 8px; padding: 10px 14px; flex-wrap: wrap; }
+    .addpanel input { flex: 1; min-width: 160px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px 14px 12px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 6px 4px 12px; border-radius: 16px; background: var(--field); font-size: 13px; }
+    .chip button { border: 0; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+    .checks { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; padding: 6px 14px 12px; }
+    .checks label { display: flex; align-items: center; gap: 8px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; padding: 2px 14px 14px; }
+    .swatch { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: transparent; color: var(--text); font: inherit; font-weight: 550; cursor: pointer; }
+    .swatch:hover { background: var(--hover); }
+    .swatch.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, .15); }
+    .swatch .dot { width: 22px; height: 22px; border-radius: 50%; flex: none; }
+    .walls { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding: 2px 14px 14px; }
+    .wall { position: relative; height: 78px; border: 2px solid transparent; border-radius: 12px; cursor: pointer; overflow: hidden; display: flex; align-items: flex-end; padding: 0; }
+    .wall span { width: 100%; padding: 6px 9px; background: linear-gradient(transparent, rgba(0, 0, 0, .55)); color: #fff; font: 600 12.5px "Segoe UI", sans-serif; text-align: left; }
+    .wall.on { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(139, 92, 246, .2); }
+    .wall.own { background: repeating-linear-gradient(45deg, var(--field), var(--field) 8px, var(--hover) 8px, var(--hover) 16px); }
+    .about { display: flex; align-items: center; gap: 18px; padding: 16px 14px; }
+    .about .big { width: 64px; height: 64px; }
+    .about .dev { margin: 2px 0 6px; font-size: 14px; color: var(--muted); }
+    .about .dev b { background: linear-gradient(90deg, var(--accent), var(--accent-2)); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 700; }
+    @media (max-width: 760px) { .layout { grid-template-columns: 1fr; } nav { position: static; flex-direction: row; flex-wrap: wrap; } nav .ni { display: none; } }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav id="nav"></nav>
+    <div id="content"></div>
+  </div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="settings.js"></script>
+</body>
+</html>

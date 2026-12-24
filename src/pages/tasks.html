@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Görev yöneticisi</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .summary { display: flex; gap: 12px; margin: 0 4px 16px; flex-wrap: wrap; }
+    .stat { flex: 1; min-width: 160px; padding: 14px 16px; border-radius: 14px; background: var(--card); border: 1px solid var(--line); }
+    .stat b { display: block; font-size: 24px; font-weight: 650; }
+    .stat span { color: var(--muted); font-size: 12.5px; }
+    .proc { display: flex; align-items: center; gap: 14px; padding: 10px 14px; border-radius: 10px; }
+    .proc + .proc { border-top: 1px solid var(--line); }
+    .proc .who { flex: 1; min-width: 0; }
+    .proc .who div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .proc .sub { color: var(--muted); font-size: 12.5px; }
+    .proc .mem { width: 92px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+    .proc .cpu { width: 64px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+    .proc .bar { width: 120px; height: 6px; border-radius: 3px; background: var(--field); overflow: hidden; }
+    .proc .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .4s ease; }
+    .proc .acts { display: flex; gap: 6px; width: 170px; justify-content: flex-end; }
+    .head { display: flex; gap: 14px; padding: 6px 14px; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .4px; }
+    .head .who { flex: 1; } .head .bar { width: 120px; } .head .mem { width: 92px; text-align: right; } .head .cpu { width: 64px; text-align: right; } .head .acts { width: 170px; }
+    .note { color: var(--muted); font-size: 13px; margin: 0 6px 14px; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Okuma listesi</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .tabs { display: flex; gap: 6px; margin: 0 4px 14px; }
+    .tabs button { border: 1px solid var(--line); background: transparent; color: var(--muted); border-radius: 16px; padding: 6px 14px; font: inherit; font-weight: 600; cursor: pointer; }
+    .tabs button.on { background: var(--accent); border-color: transparent; color: #fff; }
+    .item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 10px; }
+    .item + .item { border-top: 1px solid var(--line); }
+    .item a { color: var(--text); text-decoration: none; flex: 1; min-width: 0; }
+    .item a .t { font-weight: 600; }
+    .item.read a .t { font-weight: 400; color: var(--muted); }
+    .item .meta { color: var(--muted); font-size: 12.5px; }
+    .item .icon-btn { opacity: .6; }
+    .item:hover .icon-btn { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="reading.js"></script>
+</body>
+</html>

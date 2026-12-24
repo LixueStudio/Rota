@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Ekran görüntüsü düzenleyici</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    html, body { height: 100%; margin: 0; }
+    body { display: flex; flex-direction: column; }
+    .bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+    .bar .tool { min-width: 38px; }
+    .bar .tool.on { background: var(--accent); color: #fff; border-color: transparent; }
+    .bar .sep { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+    .bar input[type=color] { width: 34px; height: 30px; border: 0; padding: 0; background: none; cursor: pointer; }
+    .bar .grow { flex: 1; }
+    #stage { flex: 1; overflow: auto; display: grid; place-items: center; padding: 18px; background: repeating-conic-gradient(rgba(127,127,127,.12) 0 25%, transparent 0 50%) 0 0 / 22px 22px; }
+    canvas { max-width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.4); border-radius: 6px; cursor: crosshair; }
+    #txt { position: fixed; display: none; font: 600 22px system-ui, sans-serif; border: 1px dashed var(--accent); background: rgba(0,0,0,.4); color: #fff; padding: 2px 6px; outline: none; min-width: 80px; }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <button class="btn tool on" data-tool="arrow" title="Ok">➜</button>
+    <button class="btn tool" data-tool="pen" title="Kalem">✎</button>
+    <button class="btn tool" data-tool="rect" title="Çerçeve">▭</button>
+    <button class="btn tool" data-tool="text" title="Yazı">T</button>
+    <button class="btn tool" data-tool="blur" title="Sansürle (bulanıklaştır)">▦</button>
+    <span class="sep"></span>
+    <input type="color" id="color" value="#ef4444" title="Renk">
+    <select id="size" title="Kalınlık"><option value="3">İnce</option><option value="6" selected>Orta</option><option value="10">Kalın</option></select>
+    <span class="sep"></span>
+    <button class="btn" id="undo" title="Geri al (Ctrl+Z)">↶ Geri al</button>
+    <span class="grow"></span>
+    <button class="btn" id="copy">Panoya kopyala</button>
+    <button class="btn primary" id="save">Kaydet…</button>
+  </div>
+  <div id="stage"><canvas id="cv"></canvas></div>
+  <div id="txt" contenteditable="true"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="shot.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <title>Geçmiş</title>
+  <link rel="stylesheet" href="common.css">
+  <style>
+    .day { margin: 22px 6px 8px; font-weight: 650; color: var(--muted); }
+    .item { display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 10px; }
+    .item:hover { background: var(--hover); }
+    .item .time { width: 44px; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    .item a { color: var(--text); text-decoration: none; flex: 1; min-width: 0; display: flex; gap: 10px; align-items: baseline; }
+    .item a .t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .item a .h { color: var(--muted); font-size: 12.5px; flex: none; }
+    .item .icon-btn { opacity: 0; }
+    .item:hover .icon-btn { opacity: 1; }
+    #q { width: 320px; }
+  </style>
+</head>
+<body>
+  <div class="page" id="page"></div>
+  <script src="icons.js"></script>
+  <script src="common.js"></script>
+  <script src="history.js"></script>
+</body>
+</html>
