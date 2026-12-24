@@ -1893,3 +1893,5 @@ Hata bildir	Report a problem	Problem melden	Informar de un problema
 Bu bir beta sürüm. Bir sorun görürsen buradan yaz	This is a beta. If something goes wrong, tell us here	Dies ist eine Beta. Melde Probleme hier	Esta es una beta. Si algo falla, cuéntanoslo aquí
 İlk beta	First beta	Erste Beta	Primera beta
 Bir sorun görürsen Ayarlar → Rota hakkında → Hata bildir	If something goes wrong: Settings → About Rota → Report a problem	Bei Problemen: Einstellungen → Über Rota → Problem melden	Si algo falla: Ajustes → Acerca de Rota → Informar de un problema
+Kaldırma	Uninstalling	Deinstallation	Desinstalación
+Rota’yı kaldırırken “verilerin de silinsin mi?” diye soruyor; hayır dersen her şey durur	When you uninstall Rota it asks whether to delete your data too; choose No and everything stays	Beim Deinstallieren fragt Rota, ob auch deine Daten gelöscht werden sollen; bei Nein bleibt alles erhalten	Al desinstalar, Rota pregunta si también quieres borrar tus datos; si eliges No, todo se conserva

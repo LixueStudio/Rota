@@ -30,4 +30,26 @@
   DeleteRegValue HKCU "Software\RegisteredApplications" "Rota"
   DeleteRegKey HKCU "Software\Classes\RotaURL"
   DeleteRegKey HKCU "Software\Classes\RotaHTML"
+
+  ; Uninstalling by hand: ask whether bookmarks, passwords and settings should go too.
+  ; Never on updates or silent runs; "No" is the default and the answer when nobody is there.
+  ${ifNot} ${isUpdated}
+  ${andIfNot} ${Silent}
+    ; an all-users uninstall points $APPDATA at ProgramData; the data is the user's own
+    SetShellVarContext current
+    ${if} ${FileExists} "$APPDATA\${PRODUCT_NAME}\*.*"
+      ${if} $LANGUAGE == 1055
+        StrCpy $R9 "Rota'daki verilerin de silinsin mi?$\r$\n$\r$\nYer imlerin, kayıtlı şifrelerin, geçmişin, açık sekmelerin ve ayarların kalıcı olarak silinir. Bu geri alınamaz.$\r$\n$\r$\nHayır dersen veriler durur; Rota'yı yeniden kurunca kaldığın yerden devam edersin."
+      ${else}
+        StrCpy $R9 "Delete your Rota data too?$\r$\n$\r$\nBookmarks, saved passwords, history, open tabs and settings are deleted permanently. This cannot be undone.$\r$\n$\r$\nChoose No to keep them; if you install Rota again you continue where you left off."
+      ${endIf}
+      MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "$R9" /SD IDNO IDNO rotaKeepData
+        RMDir /r "$APPDATA\${PRODUCT_NAME}"
+        RMDir /r "$LOCALAPPDATA\rota-browser-updater"
+      rotaKeepData:
+    ${endIf}
+    ${if} $installMode == "all"
+      SetShellVarContext all
+    ${endIf}
+  ${endIf}
 !macroend

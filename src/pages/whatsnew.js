@@ -1,6 +1,15 @@
 // Release notes, newest first. Shown once after each update (and from the F2 palette).
 const RELEASES = [
   {
+    version: '2.7.3',
+    date: '2026-12',
+    groups: [
+      ['Kaldırma', [
+        'Rota’yı kaldırırken “verilerin de silinsin mi?” diye soruyor; hayır dersen her şey durur',
+      ]],
+    ],
+  },
+  {
     version: '2.7.2',
     date: '2026-12',
     groups: [
