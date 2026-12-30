@@ -84,6 +84,7 @@ const DEFAULT_SETTINGS = {
   urlCleaner: true,
   hardwareAcceleration: true,
   trayMode: false,
+  splash: true, // the LIXUE Studio opening screen
   gameMode: true,
   tabArchiveHours: 0, // 0 | 12 | 24 | 72
   sleepRules: {},

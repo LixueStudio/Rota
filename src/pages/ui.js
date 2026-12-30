@@ -788,15 +788,26 @@ $('sb-settings').onclick = () => ui.send('open:internal', 'settings');
 
 // ---------- omnibox ----------
 const url = $('url');
+let shownText = ''; // what the bar held when it got the focus
+let draft = null; // unfinished typing, kept while another window or the page has the focus
 
 url.addEventListener('focus', () => {
   omniFocused = true;
   $('omnibox').classList.add('focus');
   const tab = activeTab();
   const full = tab && tab.url !== NEWTAB ? tab.url : '';
-  url.value = full;
-  typedText = full;
-  setTimeout(() => url.select(), 0);
+  shownText = full;
+  if (draft && tab && draft.tab === tab.id && draft.url === tab.url) {
+    url.value = draft.text;
+    typedText = draft.text;
+  } else {
+    url.value = full;
+    typedText = full;
+    setTimeout(() => {
+      if (url.value === full) url.select(); // not over a letter typed in the meantime
+    }, 0);
+  }
+  draft = null;
   renderToolbar();
   // a link waiting on the clipboard is offered right away
   if (state.settings.clipLink !== false) ui.send('suggest:clip', typedText);
@@ -804,6 +815,8 @@ url.addEventListener('focus', () => {
 
 url.addEventListener('blur', () => {
   omniFocused = false;
+  const tab = activeTab();
+  draft = tab && typedText.trim() && typedText !== shownText ? { tab: tab.id, url: tab.url, text: typedText } : null;
   $('omnibox').classList.remove('focus');
   setTimeout(() => {
     if (!omniFocused) hideSuggest();
@@ -838,17 +851,24 @@ url.addEventListener('keydown', (e) => {
       hideSuggest();
       url.value = typedText;
     } else {
-      url.blur();
+      leaveBar();
     }
   }
 });
+
+// Leaves the bar on purpose: nothing unfinished to keep.
+function leaveBar() {
+  typedText = shownText;
+  url.blur();
+  draft = null; // no blur event comes when the window itself is not in front
+}
 
 function go(target, text, newTab) {
   hideSuggest();
   let t = (text || '').trim();
   if (!target && /^[\p{L}\p{N}-]+$/u.test(t) && window.__ctrlEnter) t = `www.${t}.com`;
   ui.send('nav:go', t, { url: target || null, newTab });
-  url.blur();
+  leaveBar();
 }
 
 // Ctrl+Enter turns "google" into www.google.com, like other browsers.
@@ -889,7 +909,7 @@ ui.on('suggest:picked', (item) => {
 function copyAnswer(item) {
   hideSuggest();
   ui.send('calc:copy', item.value);
-  url.blur();
+  leaveBar();
 }
 
 ui.on('focus-omnibox', (prefix) => {

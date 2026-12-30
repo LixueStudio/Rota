@@ -91,6 +91,7 @@ function general() {
   return card('general', 'Temel ayarlar',
     defaultRow(),
     selectRow('Açılışta', 'Rota açıldığında ne gösterilsin?', 'startup', [['restore', 'Kaldığım yerden devam et'], ['newtab', 'Yeni sekme sayfası'], ['home', 'Ana sayfa']]),
+    toggleRow('Açılış ekranı', 'Rota açılırken kısa bir LIXUE Studio ekranı göster; tıklayınca ya da yazınca hemen geçer', 'splash'),
     el('div', { class: 'row' }, el('div', { class: 'grow' }, el('div', { class: 'label' }, 'Ana sayfa'), el('div', { class: 'hint' }, 'Ev simgesine basınca açılacak adres')), home),
     selectRow('Arama motoru', 'Adres çubuğunda yazdıkların bununla aranır', 'searchEngine', Object.entries(engines).map(([k, e]) => [k, e.name])),
     toggleRow('Arama önerileri', 'Yazarken arama motorundan öneriler getir', 'searchSuggestions'),

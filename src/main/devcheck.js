@@ -56,6 +56,7 @@ async function run(file, getWindow, commands) {
       else if (step.app) await commands[step.app](...(step.args || []));
       else if (step.bw) await bw[step.bw](...(step.args || []));
       else if (step.cmd) await commands[step.cmd](bw, ...(step.args || []));
+      else if (step.splash) say(`splash on screen: ${!!bw.splash}, window visible: ${bw.win.isVisible()}`);
       else if (step.ui) say('ui: ' + JSON.stringify(await bw.ui.executeJavaScript(step.ui)));
       else if (step.page) say('page: ' + JSON.stringify(await bw.active.wc.executeJavaScript(step.page, true)));
       else if (step.tabjs) say('tab' + step.index + ': ' + JSON.stringify(await bw.tabs[step.index].wc.executeJavaScript(step.tabjs, true)));
@@ -63,6 +64,8 @@ async function run(file, getWindow, commands) {
       else if (step.palette) say('palette: ' + JSON.stringify(await bw.palette.webContents.executeJavaScript(step.palette, true)));
       else if (step.panelJs) say('panel: ' + JSON.stringify(await bw.panels.get(bw.activePanel).webContents.executeJavaScript(step.panelJs, true)));
       else if (step.headJs) say('head: ' + JSON.stringify(await bw.panels.get(bw.activePanel).rotaHead.webContents.executeJavaScript(step.headJs, true)));
+      else if (step.uiKey) for (const type of ['keyDown', 'char', 'keyUp']) bw.ui.sendInputEvent({ type, keyCode: step.uiKey });
+      else if (step.splashClick) for (const type of ['mouseDown', 'mouseUp']) bw.splash.webContents.sendInputEvent({ type, x: 60, y: 200, button: 'left', clickCount: 1 });
       else if (step.key) bw.active.wc.sendInputEvent({ type: 'keyDown', ...step.key });
       else if (step.clip !== undefined) {
         // the user's own clipboard text comes back when the check ends

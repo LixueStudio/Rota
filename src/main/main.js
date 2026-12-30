@@ -3063,6 +3063,8 @@ function startWindows(crashed = false) {
     const first = s.startup === 'home' ? s.homepage : data.NEWTAB;
     lastFocused = new BrowserWin({ tabs: [{ url: first }] });
   }
+  const splash = require('./splash');
+  if (splash.wanted(!!argUrl)) splash.show(lastFocused);
   if (argUrl) lastFocused.newTab(argUrl);
   if (crashed && saved && saved.windows && saved.windows.length) {
     setTimeout(() => toast(lastFocused, 'Rota beklenmedik şekilde kapanmıştı — sekmelerin geri getirildi'), 1500);

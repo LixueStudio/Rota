@@ -205,9 +205,16 @@ class BrowserWin {
     this.ui.setWindowOpenHandler(() => ({ action: 'deny' }));
     hooks.wireContents(this.ui, { win: this, isUi: true });
     this.ui.loadURL('rota://ui/' + (isPrivate ? '?private=1' : ''));
-    this.ui.once('did-finish-load', () => {
-      this.win.show();
+    this.ui.once('did-finish-load', async () => {
       this.sendState();
+      await this.beforeShow; // set by the opening screen, otherwise nothing to wait for
+      if (this.win.isDestroyed()) return;
+      this.win.show();
+      // Ready to type at once, as after Ctrl+T.
+      if (this.active && this.active.url === data.NEWTAB) {
+        this.ui.focus();
+        this.ui.send('focus-omnibox');
+      }
     });
 
     this.win.on('resize', () => this.layout());
@@ -781,6 +788,14 @@ class BrowserWin {
   raisePopup() {
     if (this.popup) this.win.contentView.addChildView(this.popup);
     if (this.palette && this.palette.getVisible()) this.win.contentView.addChildView(this.palette);
+    if (this.splash) this.win.contentView.addChildView(this.splash);
+  }
+
+  // The opening screen covers the whole window (see splash.js).
+  placeSplash() {
+    const [width, height] = this.win.getContentSize();
+    this.splash.setBounds({ x: 0, y: 0, width, height });
+    this.win.contentView.addChildView(this.splash);
   }
 
   // ---- command palette (search tabs, bookmarks, history and commands) ----
@@ -862,6 +877,7 @@ class BrowserWin {
 
   layout() {
     if (this.win.isDestroyed()) return;
+    if (this.splash) this.placeSplash();
     const [w, h] = this.win.getContentSize();
     const active = this.active;
     const split = this.splitId && this.tab(this.splitId);

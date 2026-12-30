@@ -1,7 +1,7 @@
 {
   "name": "rota-browser",
   "productName": "Rota",
-  "version": "2.7.4",
+  "version": "2.8.0",
   "description": "Rota Tarayıcı",
   "main": "src/main/main.js",
   "author": "Lixue",

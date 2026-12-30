@@ -1,0 +1,22 @@
+/* Opening screen of the studio, shown over the window while Rota starts behind it.
+   The letters are outlines (Barlow Semi Condensed, OFL), so no font has to load.
+   Timing here and SHOW_MS in src/main/splash.js belong together. */
+:root:not(.go):not(.skip) * { animation-play-state: paused !important; } /* starts when the window is on screen */
+html, body { margin: 0; height: 100%; overflow: hidden; background: transparent; cursor: default; user-select: none; }
+main { position: fixed; inset: 0; display: grid; place-items: center; background: #000; animation: leave .35s ease-in 1.35s forwards; }
+svg { width: clamp(220px, 27vw, 520px); height: auto; overflow: visible; }
+.name path { fill: #f6ecd7; animation: letter .7s cubic-bezier(.16, 1, .3, 1) both; }
+.name path:nth-child(2) { animation-delay: .05s; }
+.name path:nth-child(3) { animation-delay: .1s; }
+.name path:nth-child(4) { animation-delay: .15s; }
+.name path:nth-child(5) { animation-delay: .2s; }
+.rule { fill: #ffb82e; transform-box: fill-box; transform-origin: center; animation: rule .6s cubic-bezier(.16, 1, .3, 1) .3s both; }
+.studio path { fill: #918877; animation: appear .5s ease-out .5s both; }
+.skip main { animation: leave .16s ease-in forwards; }
+@keyframes letter { from { opacity: 0; transform: translateY(22px); } }
+@keyframes rule { from { transform: scaleX(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes leave { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .name path, .rule, .studio path { animation: none; }
+}

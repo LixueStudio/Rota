@@ -1,6 +1,19 @@
 // Release notes, newest first. Shown once after each update (and from the F2 palette).
 const RELEASES = [
   {
+    version: '2.8.0',
+    date: '2026-12',
+    groups: [
+      ['Açılış ekranı', [
+        'Rota artık LIXUE Studio ekranıyla açılıyor; tıklayınca ya da yazmaya başlayınca hemen geçer',
+        'İstemezsen: Ayarlar → Genel → Açılış ekranı',
+      ]],
+      ['Adres çubuğu', [
+        'Rota açılır açılmaz adres çubuğuna yazabilirsin; yarım kalan yazı başka pencereye geçince silinmez',
+      ]],
+    ],
+  },
+  {
     version: '2.7.4',
     date: '2026-12',
     groups: [
