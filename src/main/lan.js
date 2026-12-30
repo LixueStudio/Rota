@@ -116,9 +116,17 @@ async function syncWith(address, port) {
 // ---------------------------------------------------------------- HTTP server (sync + phone page)
 const PHONE_PAGE = path.join(__dirname, '..', 'pages', 'companion.html');
 
-function send(res, code, body, type = 'application/json; charset=utf-8') {
-  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer' });
+function send(res, code, body, type = 'application/json; charset=utf-8', extra = {}) {
+  res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', ...extra });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+
+// Only the page's own script may run on the phone, and no other site can put the page in a frame.
+function sendPhonePage(res) {
+  const nonce = crypto.randomBytes(16).toString('base64');
+  const html = fs.readFileSync(PHONE_PAGE, 'utf8').replace('<script>', `<script nonce="${nonce}">`);
+  const csp = `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'`;
+  send(res, 200, html, 'text/html; charset=utf-8', { 'content-security-policy': csp });
 }
 
 function readBody(req, max = 4 * 1024 * 1024) {
@@ -163,7 +171,7 @@ async function onRequest(req, res) {
     const s = data.getSettings();
     if (m && s.companion && sameToken(m[1], s.companionToken)) {
       const rest = m[2] || '/';
-      if (rest === '/' && req.method === 'GET') return send(res, 200, fs.readFileSync(PHONE_PAGE), 'text/html; charset=utf-8');
+      if (rest === '/' && req.method === 'GET') return sendPhonePage(res);
       if (rest === '/api/tabs' && req.method === 'GET') return send(res, 200, { name: os.hostname(), tabs: hooks.tabs() });
       if (rest === '/api/open' && req.method === 'POST') {
         const body = JSON.parse(await readBody(req, 16384));

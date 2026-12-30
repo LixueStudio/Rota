@@ -1,6 +1,16 @@
 // Release notes, newest first. Shown once after each update (and from the F2 palette).
 const RELEASES = [
   {
+    version: '2.7.4',
+    date: '2026-12',
+    groups: [
+      ['Güvenlik ve bakım', [
+        'Reklam engelleyici ve eklenti desteği güncellendi',
+        'Telefon eşlikçisi sayfasına ek koruma',
+      ]],
+    ],
+  },
+  {
     version: '2.7.3',
     date: '2026-12',
     groups: [

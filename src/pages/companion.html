@@ -57,7 +57,7 @@
         for (const t of j.tabs) {
           const li = document.createElement('li');
           const a = document.createElement('a');
-          a.href = t.url;
+          if (/^https?:/i.test(t.url)) a.href = t.url;
           a.target = '_blank';
           a.rel = 'noopener noreferrer';
           const b = document.createElement('b');

@@ -1,7 +1,7 @@
 {
   "name": "rota-browser",
   "productName": "Rota",
-  "version": "2.7.3",
+  "version": "2.7.4",
   "description": "Rota Tarayıcı",
   "main": "src/main/main.js",
   "author": "Lixue",
@@ -61,7 +61,7 @@
     "@mozilla/readability": "^0.6.0",
     "tldts-experimental": "^7.4.19",
     "electron-chrome-extensions": "^4.9.0",
-    "electron-updater": "^6.8.11",
+    "electron-updater": "^6.8.12",
     "qrcode": "^1.5.4"
   },
   "devDependencies": {
